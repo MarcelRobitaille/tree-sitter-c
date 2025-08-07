@@ -842,10 +842,11 @@ int main() {
     .f4 = {},
     .f5[1 ... 10] = -1,
     f6: 6,
+    .f7{6},
   };
   y = (struct SomeStruct) {
-    7,
-    8
+    8,
+    9
   };
   z = (char const []) {'a', 'b'};
 }
@@ -887,7 +888,12 @@ int main() {
                 (number_literal))
               (initializer_pair
                 (field_identifier)
-                (number_literal))))))
+                (number_literal))
+              (initializer_pair
+                (field_designator
+                  (field_identifier))
+                (initializer_list
+                  (number_literal)))))))
       (expression_statement
         (assignment_expression
           (identifier)

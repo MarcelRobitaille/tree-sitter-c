@@ -1238,7 +1238,7 @@ module.exports = grammar({
           $.field_designator,
           $.subscript_range_designator,
         ))),
-        '=',
+        optional('='),
         field('value', choice($.expression, $.initializer_list)),
       ),
       seq(
